@@ -6,9 +6,11 @@ How much do street images contribute to predictions of crime risk and pedestrian
 
 ## Contributions
 
-**Yinuo Yang** — I extracted visual features from street-view images, helped connect observation points to the road network, and contributed to modifying and debugging the model training code.
-
-**My research partner and I** — We worked together on the graph representation, trained GATv2 models for the two prediction tasks and conducted the ablation experiments. Together we compared how removing visual features and graph message passing affected predictions.
+| Contributor | Work on the study |
+| --- | --- |
+| Yinuo Yang | Extracted visual features from street-view images and helped link observation points to road segments and intersections. |
+| Research partner | Led data processing and construction of the heterogeneous graphs. |
+| Both researchers | Modified the training code, trained and debugged the GATv2 models for both tasks, and ran the ablation experiments to assess visual features and graph message passing. |
 
 The training functions are excerpts from our shared research code. Individual contributions overlap. The public demo uses a new, simplified model and synthetic graphs. It contains no study records, real images, learned weights or unpublished manuscript.
 
