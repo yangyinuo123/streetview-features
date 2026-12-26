@@ -1,10 +1,30 @@
-# Street-view features and GATv2 ablation experiments
+# Street-view features, GATv2 training and ablation studies
 
-How much do street images contribute to predictions of crime risk and pedestrian activity? Our team studied this question across 220 sample areas in New York City. We represented observation points, road segments and intersections as nodes in a two-layer graph.
+How much do street images contribute to predictions of crime risk and pedestrian activity? We studied this question across 220 sample areas in New York City. Our graphs linked street-view observation points to road segments and intersections.
 
-I extracted visual features in Python, contributed to graph construction and model debugging, and worked with my research partner on the ablation experiments. This repository shares selected parts of that work with synthetic examples.
+[Image features](streetview_features.py) · [Training functions](training/engine.py) · [Synthetic demo](training/demo.py) · [Ablation controls](experiments/ablation.py)
 
-[Feature extraction](streetview_features.py) · [Ablation and evaluation code](experiments/ablation.py) · [Experiment guide](experiments/README.md) · [Synthetic tests](experiments/test_ablation.py)
+## Contributions
+
+**Yinuo Yang** — I extracted visual features from street-view images, helped connect observation points to the road network, and contributed to modifying and debugging the model training code.
+
+**My research partner and I** — We worked together on the graph representation, trained GATv2 models for the two prediction tasks and conducted the ablation experiments. Together we compared how removing visual features and graph message passing affected predictions.
+
+The training functions are excerpts from our shared research code. Individual contributions overlap. The public demo uses a new, simplified model and synthetic graphs. It contains no study records, real images, learned weights or unpublished manuscript.
+
+## Train on synthetic graphs
+
+From the repository root, use Python 3.10 or later in a fresh environment.
+
+```bash
+python -m pip install -r training/requirements.txt
+python -m training.demo
+python -m unittest discover -s training -p "test_training.py" -v
+```
+
+[Training and evaluation](training/engine.py) includes target encoding, loss computation, gradient updates and evaluation. Road segments can outnumber intersections in a batch. To keep either type from dominating by count, the training loop computes a mean cross-entropy for each type present and then averages those means.
+
+[The CPU demo](training/demo.py) trains both tasks under the four conditions below. It selects a checkpoint using validation loss before evaluating on held-out synthetic graphs. The printed metrics are only a check that training works. [Implementation notes and test scope](training/README.md)
 
 ## Comparing four model configurations
 
@@ -23,7 +43,7 @@ The stage selector controls communication between observation points, from point
 
 ### Run the experiment checks
 
-Use Python 3.10 or later. Run these commands from the repository root. PyTorch is only needed for the experiment utilities.
+Use Python 3.10 or later. Run these commands from the repository root. The ablation checks need PyTorch and can run without PyTorch Geometric.
 
 ```bash
 python -m pip install -r experiments/requirements.txt
